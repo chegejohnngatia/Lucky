@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Queen | Lucky Wanja</title>
+    <style>
+        :root {
+            --romantic-red: #d42424;
+            --soft-purple: #9b59b6;
+            --gold: #ffd700;
+            --soft-pink: #ffc0cb;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1a0000 0%, #4a0000 100%, #1a0000 100%);
+            color: white;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        
+        .petal { position: fixed; top: -10%; z-index: 999; pointer-events: none; animation: fall linear forwards; }
+
+        .flower-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/flowers.png');
+            opacity: 0.1; pointer-events: none; z-index: 1;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; position: relative; z-index: 2; text-align: center; }
+
+        /* Modern Glass Navigation */
+        .nav-garden {
+            position: sticky; top: 10px; z-index: 1000;
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 50px;
+            background: rgba(0,0,0,0.4); padding: 12px; border-radius: 50px; backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .nav-link {
+            padding: 8px 18px; border-radius: 20px; color: var(--gold); text-decoration: none; font-size: 0.9rem; transition: 0.3s;
+        }
+        .nav-link:hover { background: var(--gold); color: black; }
+
+        h1 { font-size: 3.5rem; color: var(--gold); text-shadow: 0 0 20px rgba(255,215,0,0.5); margin-bottom: 5px; }
+        
+        /* Love Timer Styling */
+        .love-timer { 
+            font-size: 1.3rem; 
+            color: var(--soft-pink); 
+            margin-bottom: 40px; 
+            font-weight: bold; 
+            line-height: 1.6;
+            text-shadow: 0 0 10px rgba(255, 192, 203, 0.3);
+        }
+
+        h2 { color: var(--soft-pink); border-bottom: 1px solid var(--gold); display: inline-block; margin-bottom: 30px; letter-spacing: 2px; }
+
+        /* Section & Scroll Reveal Styling */
+        .section {
+            background: var(--glass); border: 1px solid rgba(255, 192, 203, 0.3);
+            padding: 40px; margin-bottom: 60px; border-radius: 30px;
+            backdrop-filter: blur(12px); box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out;
+        }
+
+        .section.visible { opacity: 1; transform: translateY(0); }
+
+        /* Memory Cards */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .memory-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 20px; border-radius: 20px; transition: 0.4s; text-align: left;
+        }
+        .memory-card:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-10px); border-color: var(--gold); }
+        .memory-card h4 { margin: 0 0 10px 0; color: var(--gold); }
+
+        /* Gift Boxes */
+        .gift-box {
+            background: linear-gradient(45deg, #fff, #ffe4e1); color: #d42424; padding: 15px; border-radius: 12px;
+            cursor: pointer; margin: 15px auto; width: 70%; border: none;
+            font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: 0.3s;
+        }
+        .gift-box:active { transform: scale(0.95); }
+        .gift-content { display: none; padding: 20px; font-size: 1.1rem; color: var(--gold); font-style: italic; border-left: 2px solid var(--gold); margin: 10px auto; width: 70%; }
+
+        /* Bucket List Items */
+        .bucket-item {
+            background: rgba(255, 255, 255, 0.05); padding: 15px; margin: 8px;
+            border-radius: 15px; display: inline-block; width: 42%; min-width: 260px;
+            border-bottom: 2px solid var(--soft-purple); transition: 0.3s;
+        }
+
+        /* Final Button & Response */
+        .valentine-button {
+            background: var(--romantic-red); color: white; border: 2px solid var(--gold);
+            padding: 20px 40px; border-radius: 50px; font-size: 1.5rem; cursor: pointer;
+            box-shadow: 0 0 20px var(--romantic-red); margin-top: 20px; transition: 0.3s;
+        }
+        .valentine-button:hover { transform: scale(1.1); box-shadow: 0 0 40px var(--romantic-red); }
+
+        #iKnew {
+            margin-top: 30px; font-size: 1.8rem; color: var(--gold); 
+            min-height: 2em; font-style: italic; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        #music-btn {
+            position: fixed; top: 20px; left: 20px; padding: 12px 20px;
+            background: rgba(139, 0, 0, 0.8); color: white; border: 1px solid var(--gold);
+            border-radius: 30px; cursor: pointer; z-index: 1000; backdrop-filter: blur(5px); display: none;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .poem-text { font-style: italic; line-height: 1.8; margin-bottom: 40px; color: #fff; }
+        .poem-text strong { display: block; color: var(--gold); font-size: 1.3rem; margin-bottom: 5px; }
+
+        footer { padding: 60px; opacity: 0.6; font-size: 0.8rem; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+<div class="flower-overlay"></div>
+<audio id="love-song" loop><source src="perfect.mp3" type="audio/mpeg"></audio>
+<button id="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<div class="container">
+    <nav class="nav-garden">
+        <a href="#memories" class="nav-link">🌸 Memories</a>
+        <a href="#poems" class="nav-link">📜 Petals of Love</a>
+        <a href="#promises" class="nav-link">🎁 Truths</a>
+        <a href="#bucketlist" class="nav-link">✈️ Future</a>
+    </nav>
+
+    <h1>To My Eternal Queen</h1>
+    <div class="love-timer">Lucky Wanja, counting every second with you...</div>
+
+    <h2 id="memories">The Gallery of Us</h2>
+    <div class="section card-grid">
+        <div class="memory-card"><h4>The First "Hello"</h4><p>The moment my world finally started making sense.</p></div>
+        <div class="memory-card"><h4>Your First Laugh</h4><p>The sound that became my favorite song instantly.</p></div>
+        <div class="memory-card"><h4>Our First Late Night</h4><p>Talking until the sun came up and realizing you're "the one."</p></div>
+        <div class="memory-card"><h4>That Specific Look</h4><p>The way you look at me when you think I’m not noticing.</p></div>
+        <div class="memory-card"><h4>Facing Challenges</h4><p>How we stood together when things got tough.</p></div>
+        <div class="memory-card"><h4>The Quiet Moments</h4><p>Just sitting in silence and feeling perfectly at home.</p></div>
+        <div class="memory-card"><h4>Your Kindness</h4><p>Watching you giving your heart to me and falling in love all over again.</p></div>
+        <div class="memory-card"><h4>Our Jokes</h4><p>The ones only we understand.</p></div>
+        <div class="memory-card"><h4>Support</h4><p>How you believe in me even when I don't believe in myself.</p></div>
+        <div class="memory-card"><h4>Your Bravery</h4><p>The strength you show every single day.</p></div>
+        <div class="memory-card"><h4>The Scent of You</h4><p>A peace that means "safety" to my soul.</p></div>
+        <div class="memory-card"><h4>First Real Date</h4><p>The butterflies that haven't stopped since.</p></div>
+        <div class="memory-card"><h4>Growth</h4><p>Seeing how far we've come together.</p></div>
+        <div class="memory-card"><h4>Your Wisdom</h4><p>The way you always know exactly what to say.</p></div>
+        <div class="memory-card"><h4>Today</h4><p>The memory we are making right now.</p></div>
+    </div>
+
+    <h2 id="poems">Petals of Love</h2>
+    <div class="section">
+        <div class="poem-text"><strong>You are everything I am proud of</strong>In the storm of life, you are the calm,
+        The healing touch, the soothing balm.
+        My heart was drifting, lost at sea,
+        Until you anchored your love in me.</div>
+        
+        <div class="poem-text"><strong>The candle that lights my world</strong>
+        The sun might rise to start the day,
+        But your smile is what lights my way.
+        The stars above may glow so bright,
+        But you're the one who ends my night.</div>
+
+        <div class="poem-text"><strong>The Queen of my dream</strong>No crown of gold could ever shine,
+        As bright as yours, my precious Queen.</div>
+
+        <div class="poem-text"><strong>Your heart is a Home</strong>
+        Home isn't walls or wooden floors,
+        It's being wherever my heart is yours.</div>
+
+         <div class="poem-text">
+        Every breath I take is true,
+        A silent prayer because of you.</div>
+
+
+        <div class="poem-text">
+        Our love is like the oldest tree,
+        Deeply rooted, wild and free.</div>
+
+        <div class="poem-text">
+        Yesterday, today, and tomorrow too,
+        My one and only plan is loving you for life.</div>
+        
+        <p style="color:var(--gold)">... and many more countless petals of Love in my heart ...</p>
+    </div>
+
+    <h2 id="promises">Truths & Promises</h2>
+    <p>Click to open a piece of my heart!</p>
+    <div class="section">
+        <div class="gift-box" onclick="revealGift(this)">🎁 A Truth about us...</div>
+        <div class="gift-content">I knew I wanted to marry you within the first month.</div>
+
+        <div class="gift-box" onclick="revealGift(this)">🎁 A Promise for the future...</div>
+        <div class="gift-content">I promise to always be the one who carries the heavy bags and holds the umbrella.</div>
+
+        <div class="gift-box" onclick="revealGift(this)">🎁 My favorite thing about you...</div>
+        <div class="gift-content">The way you handle life with such grace and dignity.</div>
+
+        <div class="gift-box" onclick="revealGift(this)">🎁 A secret truth...</div>
+        <div class="gift-content">I still get nervous when you look me straight in the eyes.</div>
+    </div>
+
+    <h2 id="bucketlist">Things I Wish For Us</h2>
+    <div class="section">
+        <div class="bucket-item">✈️ Traveling to your dream city.</div>
+        <div class="bucket-item">🏡 Building our own sanctuary.</div>
+        <div class="bucket-item">👩‍❤️‍👨 Growing old and gray together.</div>
+        <div class="bucket-item">🍳 Cooking your fav meal together.</div>
+        <div class="bucket-item">🌅 Watching 1,000 sunrises.</div>
+        <div class="bucket-item">🤱 Raising our beautiful family.</div>
+        <div class="bucket-item">🥂 Celebrating 100 years of "Us".</div>
+        <div class="bucket-item">❤️ Loving you better every day.</div>
+    </div>
+
+    <div class="section proposal-text">
+        <p>Happy Valentine's Day, My Queen.</p>
+        <p>And I take total responsibility to cultivate, water and guard our g it so that it may attract many butterflies.</p>
+        <p>Will you be my Valentine?</p>
+        <button class="valentine-button" onclick="celebrate()">YES ❤️</button>
+        <div id="iKnew"></div>
+    </div>
+
+    <footer>Made with eternal love for Princess Lucky Wanja</footer>
+</div>
+
+<script>
+    // 1. LIVE LOVE TIMER (Change Date below to when you met)
+    const startDate = new Date(2023, 6, 21); // Year, Month (0-11), Day
+
+    function updateTimer() {
+        const now = new Date();
+        const diff = now - startDate;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.querySelector(".love-timer").innerHTML = 
+            `Lucky Wanja, I have loved you for <br> ${days} Days, ${hours} Hours, ${mins} Minutes, and ${secs} Seconds.`;
+    }
+    setInterval(updateTimer, 1000);
+
+    // 2. SCROLL REVEAL EFFECT
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.section').forEach(section => {
+        observer.observe(section);
+    });
+
+    // 3. CELEBRATE & TYPEWRITER EFFECT
+    function celebrate() {
+        for(let i=0; i<100; i++) {
+            setTimeout(createPetal, i * 30);
+        }
+        
+        const message = "I really can't wait to build our forever, My Queen. ❤️";
+        let i = 0;
+        const target = document.getElementById("iKnew");
+        target.innerText = ""; 
+        document.querySelector(".valentine-button").style.display = "none";
+        
+        function typeWriter() {
+            if (i < message.length) {
+                target.innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 70);
+            }
+        }
+        typeWriter();
+    }
+
+    // 4. ESSENTIAL FUNCTIONS
+    function toggleMusic() {
+        var song = document.getElementById("love-song");
+        var btn = document.getElementById("music-btn");
+        if (song.paused) { song.play(); btn.innerHTML = "⏸ Pause Music"; }
+        else { song.pause(); btn.innerHTML = "🎵 Play Music"; }
+    }
+
+    function revealGift(element) {
+        const content = element.nextElementSibling;
+        content.style.display = content.style.display === "block" ? "none" : "block";
+    }
+
+    function createPetal() {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        const types = ['🌸', '🌹','Wanja', '🌷', '❤️', '✨', '👑', 'Lucky'];
+        petal.innerHTML = types[Math.floor(Math.random() * types.length)];
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = Math.random() * 2 + 3 + 's';
+        petal.style.fontSize = Math.random() * 20 + 15 + 'px';
+        document.body.appendChild(petal);
+        setTimeout(() => { petal.remove(); }, 5000);
+    }
+
+    setInterval(createPetal, 500);
+
+    // Auto-play trigger
+    document.body.addEventListener('click', function() {
+        var song = document.getElementById("love-song");
+        if(song.paused) song.play();
+    }, { once: true });
+</script>
+
+</body>
+</html>
